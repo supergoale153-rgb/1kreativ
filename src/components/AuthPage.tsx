@@ -17,80 +17,98 @@ export default function AuthPage() {
   const [success, setSuccess] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError('');
-    setSuccess('');
-    setLoading(true);
+  e.preventDefault();
+  setError('');
+  setSuccess('');
+  setLoading(true);
 
-    try {
-      if (isSignUp) {
-        const { data, error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: {
-            data: { full_name: fullName, role },
+  try {
+    if (isSignUp) {
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            full_name: fullName,
+            role,
           },
-        });
+        },
+      });
 
-        if (error) {
-          const msg = error.message.toLowerCase();
-          if (msg.includes('already registered') || msg.includes('already exists')) {
-            setError('This email is already registered. Please sign in instead.');
-            setIsSignUp(false);
-            setLoading(false);
-            return;
-          }
-          throw error;
+      if (error) {
+        const msg = error.message.toLowerCase();
+
+        if (
+          msg.includes('already registered') ||
+          msg.includes('already exists')
+        ) {
+          setError('This email is already registered. Please sign in instead.');
+          setIsSignUp(false);
+          return;
         }
 
-        if (data.user && data.session) {
-          const { error: profileError } = await supabase.from('profiles').insert({
+        throw error;
+      }
+
+      if (data.user) {
+        // Create profile immediately after account creation
+        const { error: profileError } = await supabase
+          .from('profiles')
+          .upsert({
             id: data.user.id,
             role,
             full_name: fullName,
           });
-          if (profileError) {
-            console.error('Profile insert error:', profileError);
-          }
-          setSuccess('Account created successfully! Please sign in.');
-          setIsSignUp(false);
-          setPassword('');
-          setFullName('');
-        } else if (data.user && !data.session) {
-          setError('This email is already registered. Please sign in instead.');
-          setIsSignUp(false);
-        } else {
-          setError('Something went wrong. Please try again.');
-        }
-      } else {
-        const { error } = await supabase.auth.signInWithPassword({
-          email,
-          password,
-        });
-        if (error) {
-          const msg = error.message.toLowerCase();
-          if (msg.includes('invalid login')) {
-            setError('Invalid email or password. Please try again.');
-          } else if (msg.includes('email not confirmed')) {
-            setError('Please confirm your email before signing in.');
-          } else {
-            setError(error.message);
-          }
-          setLoading(false);
-          return;
+
+        if (profileError) {
+          console.error('Profile insert error:', profileError);
+          throw profileError;
         }
 
-        // Clear form on success - App.tsx will handle redirect
-        setEmail('');
+        setSuccess('Account created successfully! Please sign in.');
+
+        setIsSignUp(false);
         setPassword('');
-        setSuccess('Signed in successfully!');
+        setFullName('');
+        setEmail('');
+      } else {
+        setError('Something went wrong. Please try again.');
       }
-    } catch (err: any) {
-      setError(err.message || 'An unexpected error occurred. Please try again.');
-    } finally {
-      setLoading(false);
+
+    } else {
+      const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
+
+      if (error) {
+        const msg = error.message.toLowerCase();
+
+        if (msg.includes('invalid login')) {
+          setError('Invalid email or password. Please try again.');
+        } else if (msg.includes('email not confirmed')) {
+          setError('Please confirm your email before signing in.');
+        } else {
+          setError(error.message);
+        }
+
+        return;
+      }
+
+      setEmail('');
+      setPassword('');
+      setSuccess('Signed in successfully!');
     }
-  };
+
+  } catch (err: any) {
+    console.error(err);
+    setError(
+      err.message || 'An unexpected error occurred. Please try again.'
+    );
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50 flex items-center justify-center p-4">
