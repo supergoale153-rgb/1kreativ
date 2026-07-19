@@ -15,26 +15,34 @@ function App() {
   const [roleLoading, setRoleLoading] = useState(false);
 
   const fetchRole = async (userId: string) => {
-    setRoleLoading(true);
+  setRoleLoading(true);
 
-    console.log('Fetching role for user:', userId);
+  try {
+    console.log("Fetching role for user:", userId);
 
     const { data: profile, error } = await supabase
-      .from('profiles')
-      .select('role')
-      .eq('id', userId)
-      .single();
+      .from("profiles")
+      .select("role")
+      .eq("id", userId)
+      .maybeSingle();
 
-    console.log('Profile result:', profile);
-    console.log('Profile error:', error);
+    console.log("Profile result:", profile);
+    console.log("Profile error:", error);
 
     if (error) {
-      console.error('Role fetch error:', error);
+      throw error;
     }
 
-    setRole(profile?.role || null);
+   setRole(profile?.role ?? null);
+   console.log("Role set to:", profile?.role ?? null);
+  } catch (err) {
+    console.error("fetchRole failed:", err);
+    setRole(null);
+  } finally {
+    // This ALWAYS runs, even if there's an error
     setRoleLoading(false);
-  };
+  }
+};
 
   useEffect(() => {
     const initSession = async () => {
@@ -101,7 +109,23 @@ function App() {
             session ? (
               role === 'teacher' ? <Navigate to="/teacher" replace /> :
               role === 'student' ? <Navigate to="/student" replace /> :
-              <div>Loading profile...</div>
+              <div className="p-8">
+                <h2>Debug</h2>
+                <p>Role: {String(role)}</p>
+                <button
+                  onClick={async () => {
+const { error } = await supabase.auth.signOut();
+
+if (error) {
+  console.error(error);
+}
+
+window.location.reload();
+                  }}
+                >
+                  Sign out
+                </button>
+              </div>
             ) : <AuthPage />
           }
         />
