@@ -23,7 +23,7 @@ function App() {
       .from('profiles')
       .select('role')
       .eq('id', userId)
-      .maybeSingle();
+      .single();
 
     console.log('Profile result:', profile);
     console.log('Profile error:', error);
