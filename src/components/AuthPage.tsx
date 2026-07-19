@@ -34,7 +34,9 @@ export default function AuthPage() {
           },
         },
       });
-
+      console.log("Signup user:", data.user);
+      console.log("Signup session:", data.session);
+    
       if (error) {
         const msg = error.message.toLowerCase();
 
