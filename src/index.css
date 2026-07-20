@@ -1,3 +1,133 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  :root {
+    --dm-bg-page: #f9fafb;
+    --dm-bg-card: #ffffff;
+    --dm-bg-header: #ffffff;
+    --dm-bg-input: #ffffff;
+    --dm-bg-hover: #f3f4f6;
+    --dm-bg-blue: #eff6ff;
+    --dm-bg-green: #f0fdf4;
+    --dm-bg-red: #fef2f2;
+    --dm-bg-amber: #fffbeb;
+    --dm-bg-gray: #f9fafb;
+    --dm-text-primary: #111827;
+    --dm-text-secondary: #6b7280;
+    --dm-text-muted: #9ca3af;
+    --dm-border: #e5e7eb;
+  }
+
+  .dark {
+    --dm-bg-page: #0f172a;
+    --dm-bg-card: #1e293b;
+    --dm-bg-header: #0f172a;
+    --dm-bg-input: #1e293b;
+    --dm-bg-hover: #334155;
+    --dm-bg-blue: #1e3a5f;
+    --dm-bg-green: #1e3f2e;
+    --dm-bg-red: #3f1e1e;
+    --dm-bg-amber: #3f3214;
+    --dm-bg-gray: #1e293b;
+    --dm-text-primary: #f9fafb;
+    --dm-text-secondary: #94a3b8;
+    --dm-text-muted: #64748b;
+    --dm-border: #334155;
+  }
+
+  body {
+    background-color: var(--dm-bg-page);
+    color: var(--dm-text-primary);
+  }
+}
+
+@layer components {
+  /* Page backgrounds */
+  .dark .bg-gray-50,
+  .dark .bg-gray-100 {
+    background-color: var(--dm-bg-page) !important;
+  }
+
+  .dark .bg-white {
+    background-color: var(--dm-bg-card) !important;
+  }
+
+  .dark .bg-gray-200 {
+    background-color: var(--dm-bg-hover) !important;
+  }
+
+  /* Header/nav backgrounds */
+  .dark header.bg-white,
+  .dark nav.bg-white {
+    background-color: var(--dm-bg-header) !important;
+  }
+
+  /* Inputs */
+  .dark input,
+  .dark textarea,
+  .dark select {
+    background-color: var(--dm-bg-input) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  .dark input::placeholder,
+  .dark textarea::placeholder {
+    color: var(--dm-text-muted) !important;
+  }
+
+  .dark input:disabled,
+  .dark textarea:disabled,
+  .dark select:disabled {
+    background-color: var(--dm-bg-hover) !important;
+    color: var(--dm-text-muted) !important;
+  }
+
+  /* Text colors */
+  .dark .text-gray-900 {
+    color: var(--dm-text-primary) !important;
+  }
+
+  .dark .text-gray-700,
+  .dark .text-gray-600,
+  .dark .text-gray-500 {
+    color: var(--dm-text-secondary) !important;
+  }
+
+  .dark .text-gray-400 {
+    color: var(--dm-text-muted) !important;
+  }
+
+  /* Borders */
+  .dark .border-gray-200,
+  .dark .border-gray-100 {
+    border-color: var(--dm-border) !important;
+  }
+
+  /* Hover states */
+  .dark .hover\:bg-gray-50:hover,
+  .dark .hover\:bg-gray-100:hover {
+    background-color: var(--dm-bg-hover) !important;
+  }
+
+  /* Colored backgrounds */
+  .dark .bg-blue-50 { background-color: var(--dm-bg-blue) !important; }
+  .dark .bg-green-50 { background-color: var(--dm-bg-green) !important; }
+  .dark .bg-red-50 { background-color: var(--dm-bg-red) !important; }
+  .dark .bg-amber-50 { background-color: var(--dm-bg-amber) !important; }
+  .dark .bg-gray-50 { background-color: var(--dm-bg-gray) !important; }
+
+  /* Dropdowns/menus */
+  .dark .absolute.bg-white {
+    background-color: var(--dm-bg-card) !important;
+    border-color: var(--dm-border) !important;
+  }
+
+  /* Modals */
+  .dark .bg-white.shadow-2xl,
+  .dark .bg-white.shadow-xl {
+    background-color: var(--dm-bg-card) !important;
+  }
+}

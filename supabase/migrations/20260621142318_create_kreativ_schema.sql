@@ -1,5 +1,5 @@
 /*
-# Kreativ App Schema Migration
+# Kretiv App Schema Migration
 
 1. New Tables
 - `profiles`: Extends auth.users with role (student/teacher) and metadata

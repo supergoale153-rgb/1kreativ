@@ -1,10 +1,10 @@
+import ProfileMenu from "./ProfileMenu";
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  GraduationCap,
-  LogOut,
+
   BookOpen,
   Plus,
   X,
@@ -110,11 +110,6 @@ export default function TeacherDashboard() {
     }, 1000);
   };
 
-  // ---------------- LOGOUT ----------------
-  const handleLogout = async () => {
-    await supabase.auth.signOut();
-    navigate('/');
-  };
 
   // ---------------- LOADING ----------------
   if (loading) {
@@ -133,24 +128,9 @@ export default function TeacherDashboard() {
       <header className="bg-white border-b sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-6 h-16 flex justify-between items-center">
 
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center">
-              <GraduationCap className="w-6 h-6 text-white" />
-            </div>
-            <span className="font-bold text-xl">Kreativ</span>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <span className="text-sm text-gray-600">{user?.email}</span>
-
-            <button
-              onClick={handleLogout}
-              className="flex items-center gap-2 px-4 py-2 hover:bg-gray-100 rounded-lg"
-            >
-              <LogOut className="w-4 h-4" />
-              Sign Out
-            </button>
-          </div>
+<div className="flex items-center">
+  <ProfileMenu user={user} />
+</div>
 
         </div>
       </header>

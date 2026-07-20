@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { motion } from 'framer-motion';
@@ -6,7 +7,11 @@ import { GraduationCap, Eye, EyeOff, UserCircle, Mail, Lock, CheckCircle, AlertC
 
 export default function AuthPage() {
   const navigate = useNavigate();
-  const [isSignUp, setIsSignUp] = useState(true);
+  const [searchParams] = useSearchParams();
+
+const [isSignUp, setIsSignUp] = useState(
+  searchParams.get('mode') !== 'login'
+);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [fullName, setFullName] = useState('');
@@ -119,7 +124,7 @@ export default function AuthPage() {
           <div className="w-14 h-14 bg-gradient-to-br from-blue-500 to-teal-400 rounded-xl flex items-center justify-center mx-auto mb-4">
             <GraduationCap className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-2xl font-bold text-gray-900">Kreativ</h1>
+          <h1 className="text-2xl font-bold text-gray-900">Kretiv</h1>
           <p className="text-gray-600 mt-1">{isSignUp ? 'Create your account' : 'Welcome back'}</p>
         </div>
 

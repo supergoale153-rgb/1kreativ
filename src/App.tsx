@@ -7,6 +7,9 @@ import TeacherDashboard from './components/TeacherDashboard';
 import StudentDashboard from './components/StudentDashboard';
 import ForgotPassword from './components/ForgotPassword';
 import ClassDetail from './components/ClassDetail';
+import Profile from './components/Profile';
+import Settings from './components/Settings';
+import Help from './components/Help';
 
 function App() {
   const [session, setSession] = useState<any>(null);
@@ -45,17 +48,20 @@ function App() {
 };
 
   useEffect(() => {
-const initSession = async () => {
-  const { data } = await supabase.auth.getSession();
+    const initSession = async () => {
+      const { data } = await supabase.auth.getSession();
 
-  setSession(data.session);
+      console.log('Initial session:', data.session);
 
-  if (data.session?.user) {
-    await fetchRole(data.session.user.id);
-  }
+      setSession(data.session);
 
-  setLoading(false);
-};
+      if (data.session?.user) {
+        await fetchRole(data.session.user.id);
+      }
+
+      setLoading(false);
+    };
+
     initSession();
 
 const { data: listener } = supabase.auth.onAuthStateChange(
@@ -94,6 +100,9 @@ return () => {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/profile" element={<Profile />} />
+<Route path="/settings" element={<Settings />} />
+<Route path="/help" element={<Help />} />
         <Route
           path="/"
           element={
