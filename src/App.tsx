@@ -61,24 +61,24 @@ function App() {
 
     initSession();
 
-    const { data: listener } = supabase.auth.onAuthStateChange(
-      async (event, session) => {
-        console.log('Auth event:', event);
-        console.log('Session:', session);
+// const { data: listener } = supabase.auth.onAuthStateChange(
+//   async (event, session) => {
+//     console.log('Auth event:', event);
+//     console.log('Session:', session);
+//
+//     setSession(session);
+//
+//     if (session?.user) {
+//       await fetchRole(session.user.id);
+//     } else {
+//       setRole(null);
+//     }
+//   }
+// );
 
-        setSession(session);
-
-        if (session?.user) {
-          await fetchRole(session.user.id);
-        } else {
-          setRole(null);
-        }
-      }
-    );
-
-    return () => {
-      listener.subscription.unsubscribe();
-    };
+// return () => {
+//   listener.subscription.unsubscribe();
+// };
   }, []);
 
   if (loading || (session && roleLoading)) {
