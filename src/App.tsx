@@ -45,40 +45,42 @@ function App() {
 };
 
   useEffect(() => {
-    const initSession = async () => {
-      const { data } = await supabase.auth.getSession();
+const initSession = async () => {
+  const { data } = await supabase.auth.getSession();
 
-      console.log('Initial session:', data.session);
+  setSession(data.session);
 
-      setSession(data.session);
+  if (data.session?.user) {
+    await fetchRole(data.session.user.id);
+  }
 
-      if (data.session?.user) {
-        await fetchRole(data.session.user.id);
-      }
-
-      setLoading(false);
-    };
-
+  setLoading(false);
+};
     initSession();
 
-// const { data: listener } = supabase.auth.onAuthStateChange(
-//   async (event, session) => {
-//     console.log('Auth event:', event);
-//     console.log('Session:', session);
-//
-//     setSession(session);
-//
-//     if (session?.user) {
-//       await fetchRole(session.user.id);
-//     } else {
-//       setRole(null);
-//     }
-//   }
-// );
+const { data: listener } = supabase.auth.onAuthStateChange(
+  (event, session) => {
+    console.log("Auth event:", event);
 
-// return () => {
-//   listener.subscription.unsubscribe();
-// };
+    setSession(session);
+
+    if (!session) {
+      setRole(null);
+      return;
+    }
+
+    // Ignore the initial event because initSession() already handles it
+    if (event === "INITIAL_SESSION") {
+      return;
+    }
+
+    fetchRole(session.user.id);
+  }
+);
+
+return () => {
+  listener.subscription.unsubscribe();
+};
   }, []);
 
   if (loading || (session && roleLoading)) {
