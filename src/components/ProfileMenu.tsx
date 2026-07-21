@@ -12,6 +12,7 @@ import {
   Sun,
   Shield,
 } from "lucide-react";
+import { getInitialDarkMode, applyDarkMode } from "../lib/theme";
 
 interface ProfileMenuProps {
   user: any;
@@ -20,20 +21,11 @@ interface ProfileMenuProps {
 export default function ProfileMenu({ user }: ProfileMenuProps) {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
-  const [darkMode, setDarkMode] = useState(() => {
-    const saved = localStorage.getItem("kretiv-dark-mode");
-    if (saved !== null) return saved === "true";
-    return window.matchMedia("(prefers-color-scheme: dark)").matches;
-  });
+  const [darkMode, setDarkMode] = useState(getInitialDarkMode);
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-    localStorage.setItem("kretiv-dark-mode", String(darkMode));
+    applyDarkMode(darkMode);
   }, [darkMode]);
 
   useEffect(() => {

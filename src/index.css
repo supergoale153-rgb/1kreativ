@@ -3,43 +3,50 @@
 @tailwind utilities;
 
 @layer base {
+  /* Light theme: white surfaces, lightish-blue page, near-black text */
   :root {
-    --dm-bg-page: #f9fafb;
+    --dm-bg-page: #eef4ff;
     --dm-bg-card: #ffffff;
     --dm-bg-header: #ffffff;
     --dm-bg-input: #ffffff;
-    --dm-bg-hover: #f3f4f6;
-    --dm-bg-blue: #eff6ff;
-    --dm-bg-green: #f0fdf4;
+    --dm-bg-hover: #e6efff;
+    --dm-bg-blue: #e8f1ff;
+    --dm-bg-green: #ecfdf3;
     --dm-bg-red: #fef2f2;
     --dm-bg-amber: #fffbeb;
-    --dm-bg-gray: #f9fafb;
-    --dm-text-primary: #111827;
-    --dm-text-secondary: #6b7280;
-    --dm-text-muted: #9ca3af;
-    --dm-border: #e5e7eb;
+    --dm-bg-gray: #f4f7ff;
+    --dm-text-primary: #0b1220;
+    --dm-text-secondary: #475569;
+    --dm-text-muted: #94a3b8;
+    --dm-border: #dbe4f3;
   }
 
+  /* Dark theme: black-ish page, darkish-blue surfaces, white text */
   .dark {
-    --dm-bg-page: #0f172a;
-    --dm-bg-card: #1e293b;
-    --dm-bg-header: #0f172a;
-    --dm-bg-input: #1e293b;
-    --dm-bg-hover: #334155;
-    --dm-bg-blue: #1e3a5f;
-    --dm-bg-green: #1e3f2e;
-    --dm-bg-red: #3f1e1e;
-    --dm-bg-amber: #3f3214;
-    --dm-bg-gray: #1e293b;
-    --dm-text-primary: #f9fafb;
-    --dm-text-secondary: #94a3b8;
-    --dm-text-muted: #64748b;
-    --dm-border: #334155;
+    --dm-bg-page: #070b16;
+    --dm-bg-card: #131f38;
+    --dm-bg-header: #070b16;
+    --dm-bg-input: #182642;
+    --dm-bg-hover: #1e2d4c;
+    --dm-bg-blue: #16233f;
+    --dm-bg-green: #12321f;
+    --dm-bg-red: #3a1717;
+    --dm-bg-amber: #3a2f12;
+    --dm-bg-gray: #0f1a30;
+    --dm-text-primary: #f8fafc;
+    --dm-text-secondary: #c3cfe2;
+    --dm-text-muted: #8ea0bf;
+    --dm-border: #253451;
+  }
+
+  html {
+    color-scheme: light dark;
   }
 
   body {
     background-color: var(--dm-bg-page);
     color: var(--dm-text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 }
 
@@ -129,5 +136,26 @@
   .dark .bg-white.shadow-2xl,
   .dark .bg-white.shadow-xl {
     background-color: var(--dm-bg-card) !important;
+  }
+
+  /* Auth / landing gradient backgrounds */
+  .dark .bg-gradient-to-br.from-gray-50 {
+    background-image: linear-gradient(to bottom right, var(--dm-bg-page), var(--dm-bg-card)) !important;
+  }
+
+  /* Text accents keep good contrast on dark surfaces */
+  .dark .text-blue-600,
+  .dark .text-blue-700 {
+    color: #93c5fd !important;
+  }
+
+  /* Smooth color transitions on cards, headers and buttons */
+  .bg-white,
+  header,
+  nav,
+  input,
+  textarea,
+  select {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
   }
 }

@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { motion } from 'framer-motion';
-import { GraduationCap, Eye, EyeOff, UserCircle, Mail, Lock, CheckCircle, AlertCircle } from 'lucide-react';
+import { GraduationCap, Eye, EyeOff, UserCircle, Mail, Lock, CheckCircle, AlertCircle, ArrowLeft } from 'lucide-react';
 
 export default function AuthPage() {
   const navigate = useNavigate();
@@ -119,6 +119,13 @@ const [isSignUp, setIsSignUp] = useState(
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50 flex items-center justify-center p-4">
+      <button
+        onClick={() => navigate('/')}
+        className="fixed top-5 left-5 flex items-center gap-2 px-4 py-2 rounded-lg text-gray-600 dark:text-slate-300 bg-white/70 dark:bg-slate-800/70 backdrop-blur-sm border border-gray-200 dark:border-slate-700 hover:text-gray-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-800 transition-colors shadow-sm"
+      >
+        <ArrowLeft className="w-4 h-4" />
+        <span className="text-sm font-medium">Back</span>
+      </button>
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <div className="w-14 h-14 bg-gradient-to-br from-blue-500 to-teal-400 rounded-xl flex items-center justify-center mx-auto mb-4">
