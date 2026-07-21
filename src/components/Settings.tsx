@@ -2,14 +2,12 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { ArrowLeft, Bell, Globe, Lock, Trash2, AlertTriangle, Moon, Sun } from 'lucide-react';
+import { getInitialDarkMode, applyDarkMode } from '../lib/theme';
 
 export default function Settings() {
   const navigate = useNavigate();
   const [setUser] = useState<any>(null);
-  const [darkMode, setDarkMode] = useState(() => {
-    const saved = localStorage.getItem("kretiv-dark-mode");
-    return saved === "true";
-  });
+  const [darkMode, setDarkMode] = useState(getInitialDarkMode);
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => {
@@ -21,12 +19,7 @@ export default function Settings() {
   const toggleDarkMode = () => {
     const newMode = !darkMode;
     setDarkMode(newMode);
-    localStorage.setItem("kretiv-dark-mode", String(newMode));
-    if (newMode) {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
+    applyDarkMode(newMode);
   };
 
   return (
